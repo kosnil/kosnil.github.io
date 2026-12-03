@@ -1,0 +1,38 @@
+name: SEO build verification
+
+on:
+  push:
+    branches: [seo/sitemap-profile-check]
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Generate npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Print lockfile changes
+        run: git diff -- package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build and verify SEO output
+        run: |
+          npm run build
+          test -f dist/google25f5160134318feb.html
+          grep -F 'Sitemap: https://kosnil.github.io/sitemap-index.xml' dist/robots.txt
+          grep -F 'https://kosnil.github.io/sitemap-0.xml' dist/sitemap-index.xml
+          grep -F '<loc>https://kosnil.github.io/</loc>' dist/sitemap-0.xml
+          grep -F '<loc>https://kosnil.github.io/research/</loc>' dist/sitemap-0.xml
+          grep -F '"@type":"ProfilePage"' dist/index.html >/dev/null
+          if grep -Fq '"@type":"ProfilePage"' dist/research/index.html; then exit 1; fi
