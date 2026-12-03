@@ -13,6 +13,38 @@ const description = isResearch
   : "Dr. Nils Koster works on probabilistic forecasting and statistical machine learning at Karlsruhe Institute of Technology.";
 const researchPath = "/research/";
 const canonical = Astro.site && new URL(isResearch ? researchPath : "/", Astro.site);
+const profileSchema = !isResearch && canonical && {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical.href,
+  mainEntity: {
+    "@type": "Person",
+    "@id": new URL("/#person", canonical).href,
+    name: "Nils Koster",
+    url: canonical.href,
+    description,
+    image: new URL("/assets/nils-koster.webp", canonical).href,
+    jobTitle: "Researcher and lecturer",
+    worksFor: {
+      "@type": "Organization",
+      name: "Karlsruhe Institute of Technology"
+    },
+    knowsAbout: [
+      "Probabilistic forecasting",
+      "Applied statistics",
+      "Statistical machine learning",
+      "Random forests",
+      "Scoring rules"
+    ],
+    sameAs: [
+      "https://scholar.google.com/citations?user=OgmrRGIAAAAJ",
+      "https://orcid.org/0009-0009-7189-0358",
+      "https://methods.stat.kit.edu/mitarbeiter_3248.php",
+      "https://github.com/kosnil"
+    ]
+  }
+};
+
 const sections = [
   { id: "research", label: "Research", href: researchPath },
   { id: "cv", label: "CV", href: "/#cv" },
@@ -32,6 +64,9 @@ const sections = [
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{isResearch ? researchTitle : homeTitle}</title>
+    {profileSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+    )}
   </head>
   <body data-home-title={homeTitle} data-research-title={researchTitle}>
     <header>
