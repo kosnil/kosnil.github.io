@@ -214,18 +214,11 @@ if (!cv) {
       </div>
       <div class="section-content">
         <p>I'm always interested in thoughtful conversations.</p>
-        <form class="contact-form" action="https://formspree.io/f/moedbzjz" method="post" aria-label="Contact form">
-          <label>
-            Your email
-            <input type="email" name="email" autocomplete="email" required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="5" required></textarea>
-          </label>
-          <button type="submit">Send message</button>
-          <p>Submissions are handled by <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>.</p>
-        </form>
+        <div class="contact-form">
+          <button type="button" data-email-reveal hidden>Show email address</button>
+          <p data-email-address hidden><a data-email-link></a></p>
+          <p data-email-fallback>Find my email address on my <a href="https://methods.stat.kit.edu/mitarbeiter_3248.php" target="_blank" rel="noreferrer">KIT profile</a>.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -236,3 +229,23 @@ if (!cv) {
     <script src="../scripts.js"></script>
   </Fragment>
 </ProfileLayout>
+
+<script>
+  const reveal = document.querySelector<HTMLButtonElement>("[data-email-reveal]");
+  const address = document.querySelector<HTMLElement>("[data-email-address]");
+  const link = document.querySelector<HTMLAnchorElement>("[data-email-link]");
+  const fallback = document.querySelector<HTMLElement>("[data-email-fallback]");
+
+  if (reveal && address && link && fallback) {
+    reveal.addEventListener("click", () => {
+      const email = ["nils", "koster"].join(".") + "@" + ["kit", "edu"].join(".");
+      link.textContent = email;
+      link.href = "mailto:" + email;
+      address.hidden = false;
+      reveal.hidden = true;
+      link.focus();
+    });
+    reveal.hidden = false;
+    fallback.hidden = true;
+  }
+</script>
