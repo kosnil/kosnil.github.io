@@ -1,6 +1,6 @@
 # Nils Koster — academic website
 
-This repository contains the source for [kosnil.github.io](https://kosnil.github.io/).
+This repository contains the source for [nilskoster.com](https://nilskoster.com/).
 
 ## Edit the CV
 
