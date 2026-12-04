@@ -1,5 +1,11 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import portrait from "../assets/nils-koster.webp";
+import gliderCockpit from "../assets/outside-work/glider-cockpit.webp";
+import gliderWingtip from "../assets/outside-work/glider-wingtip.webp";
+import hillsideTree from "../assets/outside-work/hillside-tree.webp";
+import beachChairs from "../assets/outside-work/beach-chairs.webp";
 import InlineLinks from "./InlineLinks.astro";
 import PaperPanel from "./PaperPanel.astro";
 import ProfileLayout from "../layouts/ProfileLayout.astro";
@@ -9,6 +15,13 @@ interface Props {
 }
 
 const { isResearch = false } = Astro.props;
+
+// Match the existing gallery grid in global.css, including the single-column mobile layout.
+const gallerySizes = "(max-width: 540px) calc(100vw - 32px), (max-width: 720px) calc(50vw - 22px), (max-width: 1088px) calc(36vw - 24px), 369px";
+const landscapeSizes = "(max-width: 540px) calc(100vw - 32px), (max-width: 720px) calc(69.23vw - 31px), (max-width: 1088px) calc(49.85vw - 33px), 511px";
+const verticalSizes = "(max-width: 540px) calc(100vw - 32px), (max-width: 720px) calc(30.77vw - 14px), (max-width: 1088px) calc(22.15vw - 15px), 227px";
+const galleryWidths = [240, 360, 480, 640, 800, 1120];
+
 
 const papers = (await getCollection("papers"))
   .filter((paper) => !paper.data.draft)
@@ -57,7 +70,17 @@ if (!cv) {
       <li>Probabilistic forecasting</li>
     </ul>
     <div class="intro-lower">
-      <img class="portrait" src="/assets/nils-koster.webp" alt="Portrait of Nils Koster" width="720" height="900" />
+      <Image
+        class="portrait"
+        src={portrait}
+        alt="Portrait of Nils Koster"
+        widths={[136, 180, 272, 360, 540, 720]}
+        sizes="(max-width: 720px) 136px, 178px"
+        format="webp"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
       <div class="intro-details">
         <p>
           I am a researcher and lecturer at Karlsruhe Institute of Technology (KIT). I study how to build and evaluate probabilistic forecasts, with recent work on random forests and scoring rules.
@@ -197,12 +220,12 @@ if (!cv) {
         <p>I teach gliding and fly in competitions. I also like taking photos and lead group kettlebell sessions.</p>
         <div class="outside-work-gallery" role="group" aria-label="Gliding and photography">
           <div class="outside-work-row">
-            <img src="/assets/outside-work/glider-cockpit.webp" alt="A smiling pilot in a glider with the canopy open" width="1120" height="746" loading="lazy" decoding="async" />
-            <img src="/assets/outside-work/glider-wingtip.webp" alt="A glider wingtip beside a rocky mountain ridge" width="1120" height="746" loading="lazy" decoding="async" />
+            <Image src={gliderCockpit} alt="A smiling pilot in a glider with the canopy open" widths={galleryWidths} sizes={gallerySizes} format="webp" loading="lazy" decoding="async" />
+            <Image src={gliderWingtip} alt="A glider wingtip beside a rocky mountain ridge" widths={galleryWidths} sizes={gallerySizes} format="webp" loading="lazy" decoding="async" />
           </div>
           <div class="outside-work-row outside-work-row--mixed">
-            <img src="/assets/outside-work/hillside-tree.webp" alt="A lone tree on a golden slope with blue mountains in the distance" width="1120" height="746" loading="lazy" decoding="async" />
-            <img src="/assets/outside-work/beach-chairs.webp" alt="Sunlit wicker beach chairs seen through dune grass" width="800" height="1200" loading="lazy" decoding="async" />
+            <Image src={hillsideTree} alt="A lone tree on a golden slope with blue mountains in the distance" widths={galleryWidths} sizes={landscapeSizes} format="webp" loading="lazy" decoding="async" />
+            <Image src={beachChairs} alt="Sunlit wicker beach chairs seen through dune grass" widths={[180, 240, 360, 480, 640, 800]} sizes={verticalSizes} format="webp" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
